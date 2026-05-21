@@ -1,0 +1,294 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  animation: slideUp 0.5s ease forwards;
+  animation-fill-mode: backwards;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-primary);
+}
+
+.card:active {
+  transform: translateY(-2px);
+}
+
+/* Stagger animation delay — set via inline style */
+
+/* ---- Alarm pulse ---- */
+.cardAlarm {
+  border-color: rgba(239, 68, 68, 0.3);
+  animation: slideUp 0.5s ease forwards, pulse-danger 2s ease-in-out infinite;
+  animation-fill-mode: backwards;
+}
+
+.cardAlarm:hover {
+  box-shadow: var(--shadow-lg), var(--shadow-glow-danger);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Alarm shimmer overlay */
+.cardAlarm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    rgba(239, 68, 68, 0.03) 50%,
+    transparent 60%
+  );
+  background-size: 200% 200%;
+  animation: shimmer 3s linear infinite;
+  pointer-events: none;
+}
+
+/* ---- Suspended border ---- */
+.cardSuspended {
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.cardSuspended:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(245, 158, 11, 0.15);
+}
+
+/* ---- Offline card dimmed ---- */
+.cardOffline {
+  opacity: 0.6;
+}
+
+.cardOffline:hover {
+  opacity: 0.85;
+}
+
+/* ---- Card Header ---- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.typeIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.typeIconFreezer40 {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--color-info-light);
+}
+
+.typeIconFreezer18 {
+  background: rgba(99, 102, 241, 0.12);
+  color: #A5B4FC;
+}
+
+.typeIconColdRoom {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-primary-light);
+}
+
+.typeIconRoom {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--color-warning-light);
+}
+
+.nameBlock {
+  min-width: 0;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.type {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Temperature ---- */
+.tempSection {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.tempDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.tempValue {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tempUnit {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+/* Temperature color states */
+.tempNormal {
+  color: var(--color-primary-light);
+}
+
+.tempAlarm {
+  color: var(--color-danger-light);
+}
+
+.tempSuspended {
+  color: var(--color-warning-light);
+}
+
+.tempOffline {
+  color: var(--text-tertiary);
+}
+
+/* ---- Trend indicator ---- */
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trendUp {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-danger-light);
+}
+
+.trendDown {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-info-light);
+}
+
+.trendStable {
+  background: rgba(100, 116, 139, 0.1);
+  color: var(--text-secondary);
+}
+
+.trendArrow {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ---- Card Footer ---- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-subtle);
+  gap: var(--space-sm);
+}
+
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.footerLeft svg {
+  flex-shrink: 0;
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: rgba(100, 116, 139, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* ---- Threshold bar ---- */
+.thresholdBar {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.thresholdFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+.thresholdNormal {
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+}
+
+.thresholdAlarm {
+  background: linear-gradient(90deg, var(--color-danger), var(--color-danger-light));
+}
+
+.thresholdSuspended {
+  background: linear-gradient(90deg, var(--color-warning), var(--color-warning-light));
+}
+
+.thresholdOffline {
+  background: var(--color-offline);
+  opacity: 0.4;
+}
+
+/* ---- Range label ---- */
+.rangeLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
